@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 100px; background: #f0f0f0; }
+        .result-box { background: white; display: inline-block; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        h2 { color: #333; }
+        a { text-decoration: none; color: white; background: #007bff; padding: 10px 20px; border-radius: 5px; }
+        a:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h2>Your Score: {{ score }} / {{ total }}</h2>
+        <a href="/">Try Again</a>
+    </div>
+</body>
+</html>

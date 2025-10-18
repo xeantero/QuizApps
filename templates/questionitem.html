@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="question">
+    <h2>{{ question.question }}</h2>
+    <div class="options">
+        {% for opt in question.options %}
+        <div class="answer">
+            <input
+                type="radio"
+                name="{{ question.id }}"
+                value="{{ opt }}"
+                id="q{{ question.id }}-{{ loop.index }}"
+                required
+            >
+            <label for="q{{ question.id }}-{{ loop.index }}">{{ opt }}</label>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<hr>
+
+
+
+
+</body>
+</html>

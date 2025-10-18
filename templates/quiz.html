@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz - AI Quiz App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background: #f8fafc;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background: linear-gradient(90deg, #007bff, #00bcd4);
+    }
+    .navbar-brand {
+      font-weight: 600;
+      color: #fff !important;
+    }
+    .content {
+      flex: 1;
+      padding: 2rem;
+    }
+    .question-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer {
+      background: #f1f3f6;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('home') }}">AI Quiz App</a>
+      <div class="ms-auto">
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content container">
+    <h2 class="text-center text-primary mb-4">🧠 AI & Python Quiz</h2>
+
+    <form method="POST" action="{{ url_for('quiz') }}">
+      {% for question in questions %}
+        <div class="question-card">
+          <h5 class="fw-bold mb-3">{{ loop.index }}. {{ question.question }}</h5>
+
+          {% if question.options %}
+            {% for opt in question.options %}
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio"
+                       name="{{ question.id }}" id="q{{ question.id }}_{{ loop.index }}"
+                       value="{{ opt }}" required>
+                <label class="form-check-label" for="q{{ question.id }}_{{ loop.index }}">
+                  {{ opt }}
+                </label>
+              </div>
+            {% endfor %}
+          {% else %}
+            <textarea class="form-control" name="{{ question.id }}" rows="2"
+                      placeholder="Your answer..."></textarea>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5">Submit</button>
+      </div>
+    </form>
+
+    {% if submitted %}
+      <div class="alert alert-info text-center mt-5 shadow-sm">
+        <h4 class="fw-bold">Your Score: {{ score }}/{{ quiz|length }}</h4>
+        {% if score == quiz|length %}
+          <p class="text-success fw-bold">Perfect! 🎉</p>
+        {% elif score >= quiz|length * 0.6 %}
+          <p class="text-warning fw-bold">Good job! 👍</p>
+        {% else %}
+          <p class="text-danger fw-bold">Keep practicing 💪</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="mb-0">Made with ❤️ by <strong>Dota Biomantoro</strong></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
